@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#070c1c" />
+<meta name="description" content="বাংলা ভয়েস অ্যাসিস্ট্যান্ট ও অ্যাপ কন্ট্রোল হাব — Bangla AI Agent Ultra" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Bangla AI Ultra" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="data:image/png;base64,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" />
+<link rel="apple-touch-icon" href="data:image/png;base64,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" />
+<title>Bangla AI Agent Ultra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#070c1c; --bg2:#0b1226;
+    --glass:rgba(255,255,255,.055); --glass2:rgba(255,255,255,.09);
+    --line:rgba(255,255,255,.11); --line2:rgba(255,255,255,.18);
+    --text:#eef2ff; --muted:#9aa7c7; --faint:#6b7a9e;
+    --teal:#2dd4bf; --teal-d:#0d9488; --violet:#818cf8; --amber:#fbbf24; --red:#fb7185;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--text); min-height:100dvh;
+    font-family:"Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(900px 480px at 85% -10%, rgba(45,212,191,.16), transparent 60%),
+      radial-gradient(760px 460px at -10% 22%, rgba(99,102,241,.15), transparent 60%),
+      linear-gradient(180deg,var(--bg2),var(--bg) 42%);
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .wrap{max-width:1080px;width:100%;margin:0 auto;padding:16px 14px 40px}
+  html,body{overflow-x:clip}
+  .glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 18px 44px rgba(0,0,0,.34)}
+  /* ---------- top bar / clock ---------- */
+  .topbar{display:flex;gap:12px;align-items:stretch;margin-bottom:14px}
+  .clock{flex:1;min-width:0;padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+  .clock .time{font-size:clamp(30px,7vw,44px);font-weight:700;line-height:1.05;letter-spacing:.5px;font-variant-numeric:tabular-nums}
+  .clock .time small{font-size:.42em;color:var(--teal);font-weight:600}
+  .clock .date{color:var(--muted);font-size:15px;line-height:1.35}
+  .clock .date b{color:var(--text);font-weight:600}
+  .top-actions{display:flex;flex-direction:column;gap:10px;flex:none;width:132px}
+  @media(max-width:480px){.top-actions{width:118px}.pill{font-size:12px;padding:7px 8px}}
+  .icon-btn{min-width:52px;min-height:52px;border-radius:16px;border:1px solid var(--line);background:var(--glass);display:grid;place-items:center;backdrop-filter:blur(14px)}
+  .icon-btn svg{width:24px;height:24px;stroke:var(--text)}
+  .pill{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--glass);font-size:13px;color:var(--muted);min-height:36px;justify-content:center}
+  .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--amber);flex:none}
+  .pill.on .dot{background:var(--teal);box-shadow:0 0 10px var(--teal)}
+  /* ---------- layout ---------- */
+  .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+  .grid>*{min-width:0}
+  @media(min-width:880px){.grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}.span2{grid-column:1/-1}}
+  section.card{padding:20px}
+  h2{margin:0 0 4px;font-size:20px;font-weight:700}
+  .sub{margin:0 0 16px;color:var(--muted);font-size:14px;line-height:1.5}
+  /* ---------- voice orb ---------- */
+  .orb-zone{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 0 2px}
+  .orb-wrap{position:relative;width:168px;height:168px;display:grid;place-items:center}
+  .ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(45,212,191,.35)}
+  .ring.r2{inset:16px;border-color:rgba(129,140,248,.35)}
+  .ring.r3{inset:32px;border-color:rgba(255,255,255,.14)}
+  .listening .ring{animation:pulse 1.5s ease-out infinite}
+  .listening .ring.r2{animation-delay:.25s}.listening .ring.r3{animation-delay:.5s}
+  @keyframes pulse{0%{transform:scale(.92);opacity:1}100%{transform:scale(1.14);opacity:0}}
+  @media(prefers-reduced-motion:reduce){.listening .ring{animation:none}}
+  .mic{position:relative;width:104px;height:104px;border-radius:50%;border:1px solid rgba(255,255,255,.25);
+    background:radial-gradient(circle at 32% 28%, #5eead4, var(--teal-d) 58%, #115e59);
+    box-shadow:0 16px 40px rgba(13,148,136,.5), inset 0 2px 10px rgba(255,255,255,.35);
+    display:grid;place-items:center;transition:transform .15s}
+  .mic:active{transform:scale(.96)}
+  .mic svg{width:46px;height:46px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .listening .mic{background:radial-gradient(circle at 32% 28%, #fda4af, #e11d48 60%, #881337);box-shadow:0 16px 40px rgba(225,29,72,.5)}
+  .mic.unsupported{filter:grayscale(.7);opacity:.65}
+  .orb-status{margin-top:10px;font-size:16px;font-weight:600;min-height:26px}
+  .orb-hint{color:var(--muted);font-size:13.5px;margin-top:2px;max-width:420px;line-height:1.5}
+  .bubble{margin-top:16px;width:100%;text-align:left;border-radius:16px;padding:13px 15px;line-height:1.6;font-size:15.5px}
+  .bubble .who{font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin-bottom:3px}
+  .bubble.user{background:rgba(99,102,241,.14);border:1px solid rgba(129,140,248,.3)}
+  .bubble.user .who{color:var(--violet)}
+  .bubble.bot{background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.3)}
+  .bubble.bot .who{color:var(--teal)}
+  .bubble:empty{display:none}
+  .action-link{display:none;margin-top:12px;width:100%;text-align:center;padding:13px;border-radius:14px;background:var(--teal-d);color:#fff;font-weight:700;text-decoration:none;font-size:16px;min-height:48px}
+  .action-link.show{display:block}
+  .cmd-row{display:flex;gap:9px;margin-top:16px}
+  .cmd-row input{flex:1;min-width:0;background:rgba(0,0,0,.28);border:1px solid var(--line2);border-radius:14px;padding:13px 15px;font-size:16px;min-height:50px}
+  .cmd-row input::placeholder{color:var(--faint)}
+  .send-btn{flex:none;padding:0 20px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--teal-d),#0f766e);color:#fff;font-weight:700;font-size:16px;min-height:50px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{border:1px solid var(--line2);background:var(--glass2);color:var(--text);border-radius:999px;padding:9px 14px;font-size:13.5px;min-height:40px}
+  .chip:active{background:rgba(45,212,191,.2)}
+  /* ---------- app hub ---------- */
+  .quick{display:grid;grid-template-columns:1fr;gap:9px;margin-bottom:14px}
+  @media(min-width:560px){.quick{grid-template-columns:1.2fr .8fr}.quick .wide{grid-column:1/-1}}
+  .field label{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin:0 0 5px 2px}
+  .field input{width:100%;background:rgba(0,0,0,.28);border:1px solid var(--line2);border-radius:13px;padding:12px 14px;font-size:15.5px;min-height:48px}
+  .field input::placeholder{color:var(--faint)}
+  .hub{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:420px){.hub{grid-template-columns:repeat(2,1fr)}}
+  .tile{border:1px solid var(--line);background:var(--glass2);border-radius:17px;padding:15px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:96px;transition:transform .12s,background .12s}
+  .tile:active{transform:scale(.96);background:rgba(255,255,255,.14)}
+  .tile .badge{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:700}
+  .tile .badge svg{width:25px;height:25px}
+  .tile span{font-size:13.5px;font-weight:600;line-height:1.25;text-align:center}
+  .tile small{font-size:11px;color:var(--muted);line-height:1.3;text-align:center}
+  .b-yt{background:#e62117}.b-wa{background:#128c4a}.b-fb{background:#1877f2}.b-tt{background:#161823;border:1px solid rgba(255,255,255,.25)}
+  .b-tel{background:#0d9488}.b-sms{background:#7c3aed}.b-map{background:#b45309}.b-g{background:#334155}
+  /* ---------- utilities tabs ---------- */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .tab{border:1px solid var(--line2);background:transparent;color:var(--muted);border-radius:999px;padding:10px 17px;font-weight:600;font-size:14.5px;min-height:44px}
+  .tab.active{background:rgba(45,212,191,.16);color:var(--teal);border-color:rgba(45,212,191,.45)}
+  .panel{display:none}.panel.active{display:block}
+  /* calculator */
+  .calc-display{background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:right;margin-bottom:12px;min-height:86px}
+  .calc-expr{color:var(--muted);font-size:15px;min-height:22px;word-break:break-all}
+  .calc-result{font-size:34px;font-weight:700;line-height:1.2;word-break:break-all}
+  .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+  .key{min-height:56px;border-radius:14px;border:1px solid var(--line);background:var(--glass2);font-size:19px;font-weight:600}
+  .key:active{background:rgba(45,212,191,.22)}
+  .key.op{color:var(--teal)}.key.eq{background:var(--teal-d);color:#fff;border-color:transparent}.key.clr{color:var(--red)}
+  /* lists */
+  .add-row{display:flex;gap:9px;margin-bottom:12px;flex-wrap:wrap}
+  .add-row input[type=text]{flex:1;min-width:180px;background:rgba(0,0,0,.28);border:1px solid var(--line2);border-radius:13px;padding:12px 14px;font-size:15.5px;min-height:48px}
+  .add-row input[type=datetime-local]{background:rgba(0,0,0,.28);border:1px solid var(--line2);border-radius:13px;padding:11px 12px;font-size:14.5px;min-height:48px;color-scheme:dark}
+  .add-btn{border:none;border-radius:13px;background:var(--teal-d);color:#fff;font-weight:700;padding:0 19px;min-height:48px;font-size:15.5px}
+  ul.items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+  ul.items li{display:flex;align-items:center;gap:11px;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:14px;padding:12px 14px;line-height:1.5}
+  ul.items .grow{flex:1;min-width:0;word-break:break-word}
+  ul.items .when{display:block;font-size:12.5px;color:var(--muted)}
+  ul.items .done-txt{text-decoration:line-through;color:var(--faint)}
+  .mini-btn{flex:none;min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line2);background:transparent;font-size:15px;padding:0 12px}
+  .mini-btn.del{color:var(--red)}
+  .empty{color:var(--faint);text-align:center;padding:20px 10px;font-size:14.5px;line-height:1.6}
+  .log-item{font-size:14px}.log-item .when{color:var(--faint);font-size:12px}
+  /* install */
+  ol.steps{margin:0;padding-left:22px;line-height:1.85;color:var(--muted);font-size:15px}
+  ol.steps b{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:14px;background:var(--teal-d);color:#fff;font-weight:700;padding:13px 20px;min-height:50px;font-size:15.5px}
+  .btn.ghost{background:transparent;border:1px solid var(--line2);color:var(--text)}
+  .btn.danger{background:rgba(225,29,72,.16);color:#fda4af;border:1px solid rgba(225,29,72,.4)}
+  .btn:disabled{opacity:.45;cursor:default}
+  /* reminder banner */
+  #reminderBanner{display:none;margin-bottom:14px;padding:15px 17px;border-radius:var(--radius);background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.5);line-height:1.6}
+  #reminderBanner.show{display:flex;gap:12px;align-items:center}
+  #reminderBanner .grow{flex:1}
+  /* settings modal */
+  .overlay{position:fixed;inset:0;background:rgba(3,6,16,.72);backdrop-filter:blur(6px);display:none;z-index:50;padding:16px;overflow-y:auto}
+  .overlay.open{display:block}
+  .sheet{max-width:560px;margin:24px auto;background:#0d152e;border:1px solid var(--line2);border-radius:22px;padding:22px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+  .sheet h2{font-size:21px}
+  .sheet .row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .sheet .field{margin-top:14px}
+  .sheet select{width:100%;background:rgba(0,0,0,.3);border:1px solid var(--line2);border-radius:13px;padding:12px 14px;min-height:48px;font-size:15.5px;color-scheme:dark}
+  .switch-row{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;margin-top:14px;cursor:pointer;min-height:52px}
+  .switch-row input{width:22px;height:22px;accent-color:var(--teal-d);flex:none}
+  .switch-row .grow{flex:1}.switch-row small{display:block;color:var(--muted);font-size:12.5px}
+  input[type=range]{width:100%;accent-color:var(--teal);min-height:36px}
+  .note{font-size:13px;color:var(--muted);line-height:1.65;margin-top:12px}
+  .note a{color:var(--teal)}
+  .status-line{font-size:13.5px;margin-top:10px;min-height:20px;color:var(--muted);line-height:1.55}
+  footer{text-align:center;color:var(--faint);font-size:13px;margin-top:22px;line-height:1.7;padding:0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Dhaka clock + settings -->
+  <div class="topbar">
+    <div class="clock glass" aria-label="ঢাকার বর্তমান সময়">
+      <div class="time" id="clockTime">--:--</div>
+      <div class="date"><b id="clockDay">ঢাকা, বাংলাদেশ</b><br><span id="clockDate">লোড হচ্ছে…</span></div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="settingsBtn" aria-label="সেটিংস খুলুন" title="সেটিংস">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg>
+      </button>
+      <span class="pill" id="geminiPill"><span class="dot"></span><span id="geminiPillTxt">Gemini key নেই</span></span>
+    </div>
+  </div>
+
+  <div id="reminderBanner" role="alert">
+    <div class="grow"><b>রিমাইন্ডার!</b> <span id="reminderBannerTxt"></span></div>
+    <button class="mini-btn" id="reminderDismiss">ঠিক আছে</button>
+  </div>
+
+  <div class="grid">
+    <!-- Voice assistant -->
+    <section class="card glass" aria-label="বাংলা ভয়েস অ্যাসিস্ট্যান্ট">
+      <h2>বাংলা ভয়েস অ্যাসিস্ট্যান্ট</h2>
+      <p class="sub">মাইক চেপে বাংলায় বলুন, অথবা নিচে লিখুন। অ্যাপ খোলা, হিসাব, নোট, রিমাইন্ডার — সব এক জায়গায়।</p>
+      <div class="orb-zone" id="orbZone">
+        <div class="orb-wrap">
+          <div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div>
+          <button class="mic" id="micBtn" aria-label="ভয়েস কমান্ড শুরু করুন">
+            <svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
+          </button>
+        </div>
+        <div class="orb-status" id="orbStatus">মাইক চেপে কথা বলুন</div>
+        <div class="orb-hint" id="orbHint">যেমন: “ইউটিউবে অরিজিৎ সিং খোঁজো” বা “কয়টা বাজে?”</div>
+      </div>
+      <div class="bubble user" id="userBubble" aria-live="polite"></div>
+      <div class="bubble bot" id="botBubble" aria-live="polite"></div>
+      <a class="action-link" id="actionLink" href="#" target="_blank" rel="noopener">খুলুন</a>
+      <form class="cmd-row" id="cmdForm">
+        <input id="cmdInput" type="text" autocomplete="off" placeholder="এখানে বাংলায় লিখুন… যেমন: হিসাব করো ২৫০ গুণ ৪" aria-label="কমান্ড লিখুন" />
+        <button class="send-btn" type="submit">পাঠান</button>
+      </form>
+      <div class="chips" id="chips"></div>
+    </section>
+
+    <!-- App control hub -->
+    <section class="card glass" aria-label="অ্যাপ কন্ট্রোল হাব">
+      <h2>অ্যাপ কন্ট্রোল হাব</h2>
+      <p class="sub">ঘরে সার্চ / নম্বর / মেসেজ লিখে টাইল চাপুন — সরাসরি সেই অ্যাপে খুলবে। ভয়েস দিয়েও একই কাজ হয়।</p>
+      <div class="quick">
+        <div class="field wide"><label for="qSearch">সার্চ / জায়গার নাম (YouTube, Google, Maps, TikTok)</label>
+          <input id="qSearch" type="text" placeholder="যেমন: Arijit Singh গান" autocomplete="off" /></div>
+        <div class="field"><label for="qPhone">ফোন নম্বর (কল, WhatsApp, SMS)</label>
+          <input id="qPhone" type="tel" placeholder="01XXXXXXXXX" autocomplete="off" /></div>
+        <div class="field"><label for="qMsg">মেসেজ (WhatsApp / SMS)</label>
+          <input id="qMsg" type="text" placeholder="আসসালামু আলাইকুম" autocomplete="off" /></div>
+      </div>
+      <div class="hub" id="hub"></div>
+    </section>
+
+    <!-- Utilities -->
+    <section class="card glass span2" aria-label="ক্যালকুলেটর, নোট ও রিমাইন্ডার">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="calc" role="tab">ক্যালকুলেটর</button>
+        <button class="tab" data-tab="notes" role="tab">নোট</button>
+        <button class="tab" data-tab="reminders" role="tab">রিমাইন্ডার</button>
+        <button class="tab" data-tab="log" role="tab">কমান্ড লগ</button>
+      </div>
+
+      <div class="panel active" id="panel-calc">
+        <div class="calc-display"><div class="calc-expr" id="calcExpr"></div><div class="calc-result" id="calcResult">০</div></div>
+        <div class="keys" id="calcKeys"></div>
+        <p class="note">ভয়েসেও হিসাব হয়: “হিসাব করো ১২৫০ যোগ ৩৭৫” বা “৫০০ এর ১৫ শতাংশ কত?”</p>
+      </div>
+
+      <div class="panel" id="panel-notes">
+        <form class="add-row" id="noteForm">
+          <input type="text" id="noteInput" placeholder="নতুন নোট লিখুন…" aria-label="নতুন নোট" />
+          <button class="add-btn" type="submit">নোট রাখুন</button>
+        </form>
+        <ul class="items" id="noteList"></ul>
+      </div>
+
+      <div class="panel" id="panel-reminders">
+        <form class="add-row" id="reminderForm">
+          <input type="text" id="reminderInput" placeholder="কী মনে করিয়ে দেব?" aria-label="রিমাইন্ডারের বিষয়" />
+          <input type="datetime-local" id="reminderWhen" aria-label="রিমাইন্ডারের সময়" />
+          <button class="add-btn" type="submit">রিমাইন্ডার দিন</button>
+        </form>
+        <ul class="items" id="reminderList"></ul>
+        <p class="note">ভয়েসে বলুন: “৫ মিনিট পরে পানি খেতে মনে করিয়ে দিও”। অ্যাপ খোলা থাকলে সময় হলে ব্যানার ও ভয়েসে জানিয়ে দেবে।</p>
+      </div>
+
+      <div class="panel" id="panel-log">
+        <ul class="items" id="logList"></ul>
+        <div class="row" style="display:flex;gap:9px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn ghost" id="logDownload" type="button">লগ CSV ডাউনলোড</button>
+          <button class="btn ghost" id="logClear" type="button">লগ মুছুন</button>
+        </div>
+        <p class="note">CSV ফাইলটা Google Sheets-এ ইমপোর্ট করলেই “Bangla AI Agent Logs” শিট তৈরি হয়ে যাবে (Date, Time, Command, Action, Notes কলামসহ)।</p>
+      </div>
+    </section>
+
+    <!-- Install / help -->
+    <section class="card glass span2" aria-label="হোম স্ক্রিনে যোগ করুন">
+      <h2>ফোনে অ্যাপের মতো ব্যবহার করুন</h2>
+      <p class="sub">Android Chrome-এ এই পেজ খুলে হোম স্ক্রিনে যোগ করলে আইকন থেকে সরাসরি খুলবে।</p>
+      <ol class="steps">
+        <li>Chrome-এ এই পেজের লিংক খুলুন, মাইক চাপলে <b>Allow</b> দিন।</li>
+        <li>উপরে ডানদিকের <b>⋮ মেনু</b> চেপে <b>“Add to Home screen” / “Install app”</b> বেছে নিন।</li>
+        <li>উপরে ডানদিকের সেটিংস বোতাম খুলে আপনার <b>Gemini API Key</b> বসিয়ে সেভ করুন — তাহলে যেকোনো বাংলা প্রশ্নের উত্তর ভয়েসে শুনতে পাবেন।</li>
+      </ol>
+      <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn" id="installBtn" type="button" disabled>হোম স্ক্রিনে যোগ করুন</button>
+        <button class="btn ghost" id="openSettings2" type="button">Gemini Key বসান</button>
+      </div>
+      <p class="status-line" id="installStatus">ইনস্টল বোতাম সক্রিয় হলে এখান থেকে সরাসরি যোগ করা যাবে; না হলে উপরের ⋮ মেনুর ধাপ অনুসরণ করুন।</p>
+    </section>
+  </div>
+
+  <footer>Bangla AI Agent Ultra • ঢাকার সময় (Asia/Dhaka) • নোট, রিমাইন্ডার ও Gemini Key শুধু এই ব্রাউজারেই সেভ থাকে</footer>
+</div>
+
+<!-- Settings -->
+<div class="overlay" id="settingsOverlay" role="dialog" aria-modal="true" aria-label="সেটিংস">
+  <div class="sheet">
+    <h2>সেটিংস</h2>
+    <p class="sub" style="margin-bottom:0">Gemini Key ও ভয়েসের পছন্দ শুধু এই ডিভাইসের ব্রাউজারে (localStorage) সেভ থাকে — কোথাও পাঠানো হয় না, শুধু Gemini API কলেই ব্যবহার হয়।</p>
+
+    <div class="field"><label for="geminiKey">Gemini API Key</label>
+      <input id="geminiKey" type="password" placeholder="AIza…" autocomplete="off" /></div>
+    <div class="row">
+      <button class="btn" id="saveKeyBtn" type="button">Key সেভ করুন</button>
+      <button class="btn ghost" id="testKeyBtn" type="button">টেস্ট করুন</button>
+      <button class="btn danger" id="clearKeyBtn" type="button">Key মুছুন</button>
+    </div>
+    <p class="status-line" id="keyStatus"></p>
+    <p class="note">Key না থাকলে <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> থেকে ফ্রি Key বানানো যায়। মডেল: <b>gemini-2.0-flash</b> — উত্তর ১–২ বাক্যে বাংলায় বলা হবে।</p>
+
+    <label class="switch-row">
+      <input type="checkbox" id="voiceToggle" checked />
+      <span class="grow"><b>ভয়েসে উত্তর শুনুন</b><small>বাংলা (bn-BD) কণ্ঠে উত্তর পড়ে শোনাবে</small></span>
+    </label>
+
+    <div class="field"><label for="voiceRate">কণ্ঠের গতি</label>
+      <input type="range" id="voiceRate" min="0.7" max="1.3" step="0.05" value="0.95" /></div>
+
+    <div class="field"><label for="recogLang">ভয়েস শোনার ভাষা</label>
+      <select id="recogLang">
+        <option value="bn-BD" selected>বাংলা — বাংলাদেশ (bn-BD)</option>
+        <option value="bn-IN">বাংলা — ভারত (bn-IN)</option>
+        <option value="en-US">English (en-US)</option>
+      </select></div>
+
+    <div class="row">
+      <button class="btn ghost" id="notifyBtn" type="button">রিমাইন্ডার নোটিফিকেশন চালু করুন</button>
+      <button class="btn ghost" id="closeSettingsBtn" type="button">বন্ধ করুন</button>
+    </div>
+    <p class="status-line" id="swStatus"></p>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+
+/* ---------- storage (localStorage with in-memory fallback) ---------- */
+var mem={};
+var store={
+  get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return (k in mem)?mem[k]:d;}},
+  set:function(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},
+  del:function(k){delete mem[k];try{localStorage.removeItem(k);}catch(e){}}
+};
+
+/* ---------- Bangla digit helpers ---------- */
+var BN="০১২৩৪৫৬৭৮৯";
+function toEn(s){return String(s).replace(/[০-৯]/g,function(c){return BN.indexOf(c);});}
+function toBn(s){return String(s).replace(/[0-9]/g,function(c){return BN[+c];});}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+
+/* ---------- Dhaka clock ---------- */
+function tickClock(){
+  var now=new Date();
+  try{
+    var t=toBn(new Intl.DateTimeFormat("bn-BD",{timeZone:"Asia/Dhaka",hour:"numeric",minute:"2-digit",second:"2-digit",hour12:true}).format(now)).replace(/AM/i,"পূর্বাহ্ণ").replace(/PM/i,"অপরাহ্ণ");
+    var parts=t.split(" ");
+    $("clockTime").innerHTML=esc(parts.slice(0,-1).join(" ")||t)+" <small>"+esc(parts[parts.length-1])+"</small>";
+    $("clockDay").textContent=new Intl.DateTimeFormat("bn-BD",{timeZone:"Asia/Dhaka",weekday:"long"}).format(now)+" • ঢাকা";
+    $("clockDate").textContent=new Intl.DateTimeFormat("bn-BD",{timeZone:"Asia/Dhaka",day:"numeric",month:"long",year:"numeric"}).format(now);
+  }catch(e){$("clockTime").textContent=now.toLocaleTimeString();}
+}
+tickClock();setInterval(tickClock,1000);
+function dhakaNowText(){
+  var now=new Date();
+  var t=toBn(new Intl.DateTimeFormat("bn-BD",{timeZone:"Asia/Dhaka",hour:"numeric",minute:"2-digit",hour12:true}).format(now)).replace(/AM/i,"পূর্বাহ্ণ").replace(/PM/i,"অপরাহ্ণ");
+  var d=new Intl.DateTimeFormat("bn-BD",{timeZone:"Asia/Dhaka",weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
+  return {time:t,date:d};
+}
+
+/* ---------- settings state ---------- */
+var settings=store.get("bau_settings",{voice:true,rate:0.95,lang:"bn-BD"});
+function saveSettings(){store.set("bau_settings",settings);}
+$("voiceToggle").checked=settings.voice!==false;
+$("voiceRate").value=settings.rate||0.95;
+$("recogLang").value=settings.lang||"bn-BD";
+
+/* ---------- speech output (bn-BD) ---------- */
+var bnVoice=null;
+function pickVoice(){
+  if(!("speechSynthesis" in window))return;
+  var vs=window.speechSynthesis.getVoices();
+  bnVoice=vs.filter(function(v){return /^bn[-_]/i.test(v.lang);})[0]||null;
+}
+if("speechSynthesis" in window){pickVoice();window.speechSynthesis.onvoiceschanged=pickVoice;}
+function speak(text){
+  if(settings.voice===false||!("speechSynthesis" in window))return;
+  try{
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang="bn-BD";u.rate=parseFloat(settings.rate)||0.95;u.pitch=1;
+    if(bnVoice)u.voice=bnVoice;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ---------- bubbles / reply ---------- */
+function showUser(text){
+  $("userBubble").innerHTML='<div class="who">আপনি</div>'+esc(text);
+}
+function showBot(text,url,urlLabel){
+  $("botBubble").innerHTML='<div class="who">Bangla AI Ultra</div>'+esc(text);
+  var a=$("actionLink");
+  if(url){a.href=url;a.textContent=urlLabel||"খুলুন";a.classList.add("show");}
+  else{a.classList.remove("show");a.removeAttribute("href");}
+}
+function reply(text,url,urlLabel,autoOpen){
+  showBot(text,url,urlLabel);
+  speak(text);
+  if(url&&autoOpen){try{window.open(url,"_blank");}catch(e){}}
+}
+
+/* ---------- command log ---------- */
+var log=store.get("bau_log",[]);
+function addLog(command,action,notes){
+  var now=new Date();
+  var date=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Dhaka",year:"numeric",month:"2-digit",day:"2-digit"}).format(now);
+  var time=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(now);
+  log.unshift({date:date,time:time,command:command,action:action,notes:notes||""});
+  log=log.slice(0,200);store.set("bau_log",log);renderLog();
+}
+function renderLog(){
+  var ul=$("logList");
+  if(!log.length){ul.innerHTML='<li class="empty">এখনো কোনো কমান্ড দেওয়া হয়নি। মাইক চেপে বা লিখে প্রথম কমান্ড দিন।</li>';return;}
+  ul.innerHTML=log.slice(0,40).map(function(x){
+    return '<li class="log-item"><div class="grow">'+esc(x.command)+'<span class="when">'+esc(x.date)+" "+esc(x.time)+" • "+esc(x.action)+(x.notes?" • "+esc(x.notes):"")+"</span></div></li>";
+  }).join("");
+}
+$("logClear").addEventListener("click",function(){log=[];store.set("bau_log",log);renderLog();});
+$("logDownload").addEventListener("click",function(){
+  var rows=[["Date","Time","Command","Action","Notes"]];
+  log.slice().reverse().forEach(function(x){rows.push([x.date,x.time,x.command,x.action,x.notes]);});
+  var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
+  var blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Bangla AI Agent Logs.csv";a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+});
+
+/* ---------- notes ---------- */
+var notes=store.get("bau_notes",[]);
+function renderNotes(){
+  var ul=$("noteList");
+  if(!notes.length){ul.innerHTML='<li class="empty">কোনো নোট নেই। উপরে লিখুন, অথবা বলুন: “নোট লিখে রাখো বাজার থেকে দুধ কিনতে হবে”।</li>';return;}
+  ul.innerHTML=notes.map(function(n,i){
+    return '<li><div class="grow'+(n.done?" done-txt":"")+'">'+esc(n.text)+'<span class="when">'+esc(n.when)+'</span></div>'+
+      '<button class="mini-btn" data-note-done="'+i+'" aria-label="সম্পন্ন চিহ্নিত করুন">'+(n.done?"↩":"✓")+'</button>'+
+      '<button class="mini-btn del" data-note-del="'+i+'" aria-label="নোট মুছুন">✕</button></li>';
+  }).join("");
+}
+function addNote(text){
+  var when=new Intl.DateTimeFormat("bn-BD",{timeZone:"Asia/Dhaka",day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true}).format(new Date());
+  notes.unshift({text:text,when:when,done:false});store.set("bau_notes",notes);renderNotes();
+}
+$("noteForm").addEventListener("submit",function(e){
+  e.preventDefault();var v=$("noteInput").value.trim();if(!v)return;
+  addNote(v);$("noteInput").value="";addLog("নোট: "+v,"Note saved","");
+});
+$("noteList").addEventListener("click",function(e){
+  var d=e.target.getAttribute("data-note-done"),x=e.target.getAttribute("data-note-del");
+  if(d!==null){notes[+d].done=!notes[+d].done;store.set("bau_notes",notes);renderNotes();}
+  if(x!==null){notes.splice(+x,1);store.set("bau_notes",notes);renderNotes();}
+});
+
+/* ---------- reminders ---------- */
+var reminders=store.get("bau_reminders",[]);
+function fmtWhen(ts){
+  return new Intl.DateTimeFormat("bn-BD",{timeZone:"Asia/Dhaka",weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true}).format(new Date(ts));
+}
+function renderReminders(){
+  var ul=$("reminderList");
+  var sorted=reminders.slice().sort(function(a,b){return a.at-b.at;});
+  if(!sorted.length){ul.innerHTML='<li class="empty">কোনো রিমাইন্ডার নেই। উপরে সময় দিয়ে যোগ করুন, অথবা বলুন: “১০ মিনিট পরে ওষুধ খেতে মনে করিয়ে দিও”।</li>';return;}
+  ul.innerHTML=sorted.map(function(r){
+    var idx=reminders.indexOf(r);
+    return '<li><div class="grow'+(r.fired?" done-txt":"")+'">'+esc(r.text)+'<span class="when">'+esc(fmtWhen(r.at))+(r.fired?" • হয়ে গেছে":"")+'</span></div>'+
+      '<button class="mini-btn del" data-rem-del="'+idx+'" aria-label="রিমাইন্ডার মুছুন">✕</button></li>';
+  }).join("");
+}
+function addReminder(text,at){
+  reminders.push({text:text,at:at,fired:false});store.set("bau_reminders",reminders);renderReminders();
+}
+$("reminderForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var v=$("reminderInput").value.trim();if(!v)return;
+  var when=$("reminderWhen").value;
+  var at=when?new Date(when).getTime():Date.now()+10*60000;
+  addReminder(v,at);$("reminderInput").value="";$("reminderWhen").value="";
+  addLog("রিমাইন্ডার: "+v,"Reminder set",fmtWhen(at));
+  reply("ঠিক আছে, "+fmtWhen(at)+" — “"+v+"” মনে করিয়ে দেব।");
+});
+$("reminderList").addEventListener("click",function(e){
+  var x=e.target.getAttribute("data-rem-del");
+  if(x!==null){reminders.splice(+x,1);store.set("bau_reminders",reminders);renderReminders();}
+});
+function checkReminders(){
+  var now=Date.now(),changed=false;
+  reminders.forEach(function(r){
+    if(!r.fired&&r.at<=now){
+      r.fired=true;changed=true;
+      $("reminderBannerTxt").textContent=r.text;
+      $("reminderBanner").classList.add("show");
+      speak("রিমাইন্ডার! "+r.text);
+      if("Notification" in window&&Notification.permission==="granted"){
+        try{new Notification("Bangla AI Agent Ultra — রিমাইন্ডার",{body:r.text});}catch(e){}
+      }
+    }
+  });
+  if(changed){store.set("bau_reminders",reminders);renderReminders();}
+}
+setInterval(checkReminders,15000);
+$("reminderDismiss").addEventListener("click",function(){$("reminderBanner").classList.remove("show");});
+
+/* ---------- safe calculator (no eval) ---------- */
+function normalizeMath(s){
+  s=toEn(s).toLowerCase()
+    .replace(/যোগ|প্লাস|plus/g,"+")
+    .replace(/বিয়োগ|মাইনাস|minus/g,"-")
+    .replace(/গুণ|ইনটু|times|multiply|×/g,"*")
+    .replace(/ভাগ|ডিভাইড|divide|÷/g,"/")
+    .replace(/শতাংশ|percent/g,"%")
+    .replace(/,/g,"");
+  return s;
+}
+function evalMath(expr){
+  var s=normalizeMath(expr).replace(/[^0-9.+\-*/%() ]/g," ").trim();
+  if(!/[0-9]/.test(s))throw new Error("no number");
+  var i=0;
+  function peek(){while(s[i]===" ")i++;return s[i];}
+  function parseExpr(){
+    var v=parseTerm();
+    for(;;){var c=peek();if(c==="+"){i++;v+=parseTerm();}else if(c==="-"){i++;v-=parseTerm();}else return v;}
+  }
+  function parseTerm(){
+    var v=parseFactor();
+    for(;;){var c=peek();if(c==="*"){i++;v*=parseFactor();}else if(c==="/"){i++;var d=parseFactor();if(d===0)throw new Error("div0");v/=d;}else return v;}
+  }
+  function parseFactor(){
+    var c=peek(),v;
+    if(c==="-"){i++;v=-parseFactor();}
+    else if(c==="+"){i++;v=parseFactor();}
+    else if(c==="("){i++;v=parseExpr();if(peek()!==")")throw new Error("paren");i++;}
+    else{
+      var m=/^[0-9]*\.?[0-9]+/.exec(s.slice(i));
+      if(!m)throw new Error("bad");
+      v=parseFloat(m[0]);i+=m[0].length;
+    }
+    while(peek()==="%"){i++;v=v/100;}
+    return v;
+  }
+  var out=parseExpr();
+  if(peek()!==undefined)throw new Error("trailing");
+  if(!isFinite(out))throw new Error("inf");
+  return Math.round(out*1e10)/1e10;
+}
+function fmtNum(n){
+  var s=(Math.abs(n)>=1e12||(Math.abs(n)<1e-6&&n!==0))?n.toExponential(4):String(n);
+  return toBn(s);
+}
+
+/* calculator keypad */
+var calcExpr="";
+var keys=["C","⌫","%","÷","৭","৮","৯","×","৪","৫","৬","−","১","২","৩","+","০",".","(",")"];
+$("calcKeys").innerHTML=keys.map(function(k){
+  var cls="key"+(k==="C"?" clr":(/[÷×−+%⌫]/.test(k)?" op":""));
+  return '<button type="button" class="'+cls+'" data-key="'+k+'">'+k+"</button>";
+}).join("")+'<button type="button" class="key eq" data-key="=" style="grid-column:span 4;min-height:52px">= &nbsp;হিসাব করুন</button>';
+function calcShow(result){
+  $("calcExpr").textContent=calcExpr?toBn(calcExpr):"";
+  $("calcResult").textContent=result!==undefined?result:(calcExpr?toBn(calcExpr):"০");
+}
+$("calcKeys").addEventListener("click",function(e){
+  var k=e.target.getAttribute("data-key");if(!k)return;
+  if(k==="C"){calcExpr="";calcShow();return;}
+  if(k==="⌫"){calcExpr=calcExpr.slice(0,-1);calcShow();return;}
+  if(k==="="){
+    if(!calcExpr)return;
+    try{var r=evalMath(calcExpr);calcShow(fmtNum(r));addLog("হিসাব: "+toBn(calcExpr),"Calculator","= "+fmtNum(r));calcExpr=String(r);}
+    catch(err){calcShow("ভুল হিসাব");}
+    return;
+  }
+  var map={"÷":"/","×":"*","−":"-"};
+  calcExpr+=(map[k]||toEn(k));calcShow();
+});
+
+/* ---------- tabs ---------- */
+document.querySelectorAll(".tab").forEach(function(t){
+  t.addEventListener("click",function(){
+    document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("active");});
+    document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("active");});
+    t.classList.add("active");$("panel-"+t.getAttribute("data-tab")).classList.add("active");
+  });
+});
+function openTab(name){
+  document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("active",x.getAttribute("data-tab")===name);});
+  document.querySelectorAll(".panel").forEach(function(x){x.classList.toggle("active",x.id==="panel-"+name);});
+}
+
+/* ---------- app hub ---------- */
+function cleanPhone(p){
+  var d=toEn(p||"").replace(/[^0-9+]/g,"");
+  if(d.indexOf("+")===0)return d.slice(1);
+  if(d.indexOf("880")===0)return d;
+  if(d.indexOf("0")===0)return "880"+d.slice(1);
+  return d;
+}
+function hubUrl(app){
+  var q=$("qSearch").value.trim(),phone=$("qPhone").value.trim(),msg=$("qMsg").value.trim();
+  var intl=cleanPhone(phone);
+  switch(app){
+    case "youtube":return q?"https://www.youtube.com/results?search_query="+encodeURIComponent(q):"https://www.youtube.com/";
+    case "whatsapp":return intl?("https://wa.me/"+intl+(msg?"?text="+encodeURIComponent(msg):"")):"https://wa.me/";
+    case "facebook":return "https://www.facebook.com/";
+    case "tiktok":return q?"https://www.tiktok.com/search?q="+encodeURIComponent(q):"https://www.tiktok.com/";
+    case "phone":return "tel:"+(phone?toEn(phone).replace(/[^0-9+]/g,""):"");
+    case "sms":return "sms:"+(phone?toEn(phone).replace(/[^0-9+]/g,""):"")+(msg?"?&body="+encodeURIComponent(msg):"");
+    case "maps":return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q||"Dhaka");
+    case "google":return "https://www.google.com/search?q="+encodeURIComponent(q||"Bangladesh");
+  }
+  return "#";
+}
+var ICONS={
+  youtube:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13l11-6.5z"/></svg>',
+  whatsapp:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.2 8L3 21l1.1-4.6A9 9 0 1 1 21 12z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.3 2-2.8 1.8C10.5 15.6 8.4 13.5 7.7 8.8 7.5 7.3 8 6.3 9.5 6l1 2.5z" fill="#fff" stroke="none"/></svg>',
+  facebook:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M14 8.5V6.8c0-.8.5-1.3 1.4-1.3H17V2.5h-2.6C11.7 2.5 10.5 4.3 10.5 6.6v1.9H8V12h2.5v9.5H14V12h2.4l.4-3.5z"/></svg>',
+  tiktok:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M16.5 3c.4 2.3 1.9 3.8 4.2 4v3c-1.6 0-3-.5-4.2-1.3v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.8 2.8 0 1 0 1.9 2.7V3z"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1.5 5L8 10a13 13 0 0 0 6 6l2-2.5 5 1.5v4a2 2 0 0 1-2.2 2A18 18 0 0 1 3 5.2 2 2 0 0 1 5 3z"/></svg>',
+  sms:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1z"/><path d="M8 9h8M8 12.5h5"/></svg>',
+  maps:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+  google:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>'
+};
+var APPS=[
+  ["youtube","YouTube","সার্চসহ খুলুন","b-yt"],
+  ["whatsapp","WhatsApp","মেসেজ পাঠান","b-wa"],
+  ["facebook","Facebook","ফিড খুলুন","b-fb"],
+  ["tiktok","TikTok","ভিডিও দেখুন","b-tt"],
+  ["phone","ফোন কল","ডায়ালার খুলুন","b-tel"],
+  ["sms","SMS","মেসেজ লিখুন","b-sms"],
+  ["maps","Google Maps","জায়গা খুঁজুন","b-map"],
+  ["google","Google Search","গুগলে খুঁজুন","b-g"]
+];
+$("hub").innerHTML=APPS.map(function(a){
+  return '<button type="button" class="tile" data-app="'+a[0]+'" aria-label="'+a[1]+' খুলুন"><span class="badge '+a[3]+'">'+ICONS[a[0]]+'</span><span>'+a[1]+'</span><small>'+a[2]+'</small></button>';
+}).join("");
+$("hub").addEventListener("click",function(e){
+  var btn=e.target.closest("[data-app]");if(!btn)return;
+  var app=btn.getAttribute("data-app"),url=hubUrl(app);
+  var name=APPS.filter(function(a){return a[0]===app;})[0][1];
+  addLog(name+" খোলা (ট্যাপ)","Open app",url);
+  showBot(name+" খুলছি… না খুললে নিচের বোতাম চাপুন।",url,name+" খুলুন");
+  try{window.open(url,"_blank");}catch(err){}
+});
+
+/* ---------- Gemini ---------- */
+function geminiKey(){return store.get("bau_gemini_key","")||"";}
+function refreshKeyUI(){
+  var has=!!geminiKey();
+  $("geminiPill").classList.toggle("on",has);
+  $("geminiPillTxt").textContent=has?"Gemini চালু আছে":"Gemini key নেই";
+}
+function askGemini(question){
+  var key=geminiKey();
+  if(!key){
+    reply("এই প্রশ্নের উত্তর দিতে Gemini API Key লাগবে। উপরে ডানদিকের সেটিংস বোতামে চেপে Key বসিয়ে সেভ করুন, তারপর আবার জিজ্ঞেস করুন। অথবা বলুন “গুগলে "+question+" খোঁজো”।");
+    addLog(question,"Gemini (key নেই)","");
+    return;
+  }
+  showBot("ভাবছি… এক মুহূর্ত অপেক্ষা করুন।");
+  var geminiPrompt="তুমি \"Bangla AI Agent Ultra\", একজন বন্ধুসুলভ বাংলা ভয়েস অ্যাসিস্ট্যান্ট। ব্যবহারকারীর প্রশ্নের উত্তর সহজ, স্বাভাবিক বাংলায় মাত্র ১-২ বাক্যে দাও। কোনো তালিকা বা মার্কডাউন ব্যবহার করবে না, কারণ উত্তরটি ভয়েসে পড়া হবে।\nপ্রশ্ন: "+question;
+  fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",{
+    method:"POST",
+    headers:{"Content-Type":"application/json","x-goog-api-key":key},
+    body:JSON.stringify({contents:[{parts:[{text:geminiPrompt}]}],generationConfig:{temperature:0.7,maxOutputTokens:300}})
+  }).then(function(res){
+    return res.json().then(function(data){return {ok:res.ok,status:res.status,data:data};});
+  }).then(function(r){
+    if(!r.ok){
+      var msg=(r.data&&r.data.error&&r.data.error.message)||"";
+      if(r.status===400||r.status===403)reply("Gemini Key টা কাজ করছে না। সেটিংসে গিয়ে Key ঠিকমতো বসানো হয়েছে কিনা দেখুন।");
+      else if(r.status===429)reply("Gemini-র ফ্রি সীমা শেষ হয়ে গেছে, কিছুক্ষণ পরে আবার চেষ্টা করুন।");
+      else reply("Gemini থেকে উত্তর পাওয়া যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।");
+      addLog(question,"Gemini error",r.status+" "+msg.slice(0,80));
+      return;
+    }
+    var text="";
+    try{text=r.data.candidates[0].content.parts.map(function(p){return p.text||"";}).join("").trim();}catch(e){}
+    if(!text){reply("Gemini উত্তর দিতে পারেনি, আবার জিজ্ঞেস করুন।");return;}
+    reply(text);
+    addLog(question,"Gemini answer",text.slice(0,90));
+  }).catch(function(){
+    reply("ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না, তাই Gemini-কে জিজ্ঞেস করা গেল না। সংযোগ দেখে আবার চেষ্টা করুন।");
+    addLog(question,"Gemini network error","");
+  });
+}
+
+/* ---------- command router ---------- */
+function stripWords(s,words){
+  var out=" "+s+" ";
+  words.forEach(function(w){out=out.replace(w," ");}); /* first occurrence only: keep the same word inside the content */
+  return out.replace(/\s+/g," ").trim().replace(/^[েতে:,\-]+|[েতে:,\-]+$/g,"").trim();
+}
+function extractPhone(s){
+  var m=toEn(s).match(/\+?[0-9][0-9\s\-]{8,}[0-9]/);
+  return m?m[0].replace(/[\s\-]/g,""):"";
+}
+function has(s,list){return list.some(function(w){return s.indexOf(w)>-1;});}
+
+function handleCommand(raw,source){
+  var text=(raw||"").trim();
+  if(!text)return;
+  showUser(text);
+  var s=text.toLowerCase();
+  var auto=source!=="chip";
+
+  /* time / date */
+  if(has(s,["কয়টা বাজে","কটা বাজে","সময় কত","এখন সময়","time","কয়টা"])&&!has(s,["রিমাইন্ডার","মনে করিয়ে"])){
+    var n=dhakaNowText();
+    reply("এখন ঢাকায় "+n.time+" বাজে। আজ "+n.date+"।");
+    addLog(text,"Dhaka time",n.time);return;
+  }
+  if(has(s,["আজ কী বার","আজ কি বার","তারিখ কত","আজকের তারিখ","date"])){
+    var n2=dhakaNowText();
+    reply("আজ "+n2.date+"। এখন ঢাকায় "+n2.time+"।");
+    addLog(text,"Dhaka date",n2.date);return;
+  }
+  /* greeting / help */
+  if(/^(আসসালামু|সালাম|হ্যালো|হাই|hello|hi)\b/.test(s)||has(s,["কেমন আছো","কেমন আছেন"])){
+    reply("ওয়ালাইকুম আসসালাম! আমি ভালো আছি। বলুন, আজ কী করতে পারি — অ্যাপ খুলব, হিসাব করব, নাকি কোনো প্রশ্নের উত্তর দেব?");
+    addLog(text,"Greeting","");return;
+  }
+  if(has(s,["তুমি কে","তোমার নাম","কী কী করতে পারো","কি কি করতে পারো","সাহায্য","help"])){
+    reply("আমি Bangla AI Agent Ultra। আমি YouTube, WhatsApp, Facebook, TikTok, ফোন, SMS, Maps আর Google খুলতে পারি; হিসাব, নোট আর রিমাইন্ডার রাখতে পারি; আর Gemini Key বসালে যেকোনো প্রশ্নের উত্তর বাংলায় বলতে পারি।");
+    addLog(text,"Help","");return;
+  }
+  /* reminder */
+  if(has(s,["মনে করিয়ে","রিমাইন্ডার","reminder"])){
+    var en=toEn(s);
+    var mins=10,mm=en.match(/([0-9]+)\s*(মিনিট|minute|min)/),hh=en.match(/([0-9]+)\s*(ঘণ্টা|ঘন্টা|hour)/);
+    if(mm)mins=parseInt(mm[1],10);
+    if(hh)mins=parseInt(hh[1],10)*60;
+    var what=stripWords(text,["মনে করিয়ে দিও","মনে করিয়ে দাও","মনে করিয়ে দিবে","রিমাইন্ডার দাও","রিমাইন্ডার","পরে","আমাকে","দিও","দাও"]);
+    what=what.replace(/[০-৯0-9]+\s*(মিনিট|ঘণ্টা|ঘন্টা)/g,"").replace(/\s+/g," ").trim();
+    if(!what)what="রিমাইন্ডার";
+    var at=Date.now()+mins*60000;
+    addReminder(what,at);openTab("reminders");
+    reply("ঠিক আছে, "+toBn(mins)+" মিনিট পরে “"+what+"” মনে করিয়ে দেব।");
+    addLog(text,"Reminder set",what+" • "+fmtWhen(at));return;
+  }
+  /* note */
+  if(has(s,["নোট লিখে","নোট রাখো","নোট করো","লিখে রাখো","note"])){
+    var noteText=stripWords(text,["নোট লিখে রাখো","নোট লিখে","নোট রাখো","নোট করো","লিখে রাখো"]);
+    if(noteText){
+      addNote(noteText);openTab("notes");
+      reply("নোট রেখে দিলাম: “"+noteText+"”।");
+      addLog(text,"Note saved",noteText);return;
+    }
+  }
+  if(has(s,["নোট দেখাও","আমার নোট"])){
+    openTab("notes");
+    reply(notes.length?"আপনার "+toBn(notes.length)+"টি নোট আছে, নিচে দেখাচ্ছি।":"আপনার কোনো নোট নেই এখনো।");
+    addLog(text,"Show notes","");return;
+  }
+  /* calculator */
+  var mathLike=/[০-৯0-9]/.test(s)&&has(s,["যোগ","বিয়োগ","গুণ","ভাগ","শতাংশ","+","-","*","/","×","÷","%","হিসাব"]);
+  if(has(s,["হিসাব","কত হয়","কত হবে"])||mathLike){
+    var expr=text.replace(/হিসাব করো|হিসাব করে দাও|হিসাব|কত হয়|কত হবে|এর/g," ").trim();
+    try{
+      var r=evalMath(expr);
+      calcExpr=expr;calcShow(fmtNum(r));openTab("calc");
+      reply(toBn(expr.replace(/\s+/g," "))+" = "+fmtNum(r));
+      addLog(text,"Calculator","= "+fmtNum(r));return;
+    }catch(e){
+      if(has(s,["হিসাব"])){reply("হিসাবটা বুঝতে পারিনি। এভাবে বলুন: “হিসাব করো ২৫০ গুণ ৪”।");addLog(text,"Calculator error","");return;}
+    }
+  }
+  /* YouTube */
+  if(has(s,["ইউটিউব","youtube"])){
+    var q=stripWords(text,["ইউটিউবে","ইউটিউব","youtube","খোঁজো","খুঁজো","সার্চ করো","সার্চ","চালাও","দেখাও","খোলো","খুলো","ওপেন করো","play","search"]);
+    var url=q?"https://www.youtube.com/results?search_query="+encodeURIComponent(q):"https://www.youtube.com/";
+    reply(q?"YouTube-এ “"+q+"” খুঁজছি।":"YouTube খুলছি।",url,"YouTube খুলুন",auto);
+    addLog(text,"Open YouTube",q);return;
+  }
+  /* WhatsApp */
+  if(has(s,["হোয়াটসঅ্যাপ","হোয়াটসঅ্যাপ","whatsapp","ওয়াটসঅ্যাপ"])){
+    var phone=extractPhone(text);
+    var msgPart=stripWords(text,["হোয়াটসঅ্যাপে","হোয়াটসঅ্যাপ","whatsapp","মেসেজ পাঠাও","মেসেজ পাঠিয়ে দাও","মেসেজ দাও","পাঠাও","খোলো","খুলো",phone,toBn(phone)]);
+    var wurl=phone?("https://wa.me/"+cleanPhone(phone)+(msgPart?"?text="+encodeURIComponent(msgPart):"")):"https://wa.me/";
+    reply(phone?"WhatsApp-এ "+toBn(phone)+" নম্বরে মেসেজের পেজ খুলছি। পাঠানোর আগে দেখে নিন।":"WhatsApp খুলছি।",wurl,"WhatsApp খুলুন",auto);
+    addLog(text,"Open WhatsApp",phone);return;
+  }
+  /* Facebook / TikTok */
+  if(has(s,["ফেসবুক","facebook"])){
+    reply("Facebook খুলছি।","https://www.facebook.com/","Facebook খুলুন",auto);
+    addLog(text,"Open Facebook","");return;
+  }
+  if(has(s,["টিকটক","tiktok"])){
+    var tq=stripWords(text,["টিকটকে","টিকটক","tiktok","খোঁজো","সার্চ করো","সার্চ","খোলো","খুলো"]);
+    var turl=tq?"https://www.tiktok.com/search?q="+encodeURIComponent(tq):"https://www.tiktok.com/";
+    reply(tq?"TikTok-এ “"+tq+"” খুঁজছি।":"TikTok খুলছি।",turl,"TikTok খুলুন",auto);
+    addLog(text,"Open TikTok",tq);return;
+  }
+  /* SMS */
+  if(has(s,["এসএমএস","sms"])||(has(s,["মেসেজ পাঠাও","মেসেজ দাও"])&&extractPhone(text))){
+    var sp=extractPhone(text);
+    var smsg=stripWords(text,["এসএমএস পাঠাও","এসএমএস","sms","মেসেজ পাঠাও","মেসেজ দাও","পাঠাও",sp,toBn(sp)]);
+    var surl="sms:"+sp+(smsg?"?&body="+encodeURIComponent(smsg):"");
+    reply(sp?"SMS অ্যাপে "+toBn(sp)+" নম্বরের মেসেজ তৈরি করছি।":"SMS অ্যাপ খুলছি।",surl,"SMS খুলুন",auto);
+    addLog(text,"Open SMS",sp);return;
+  }
+  /* Phone call */
+  if(has(s,["কল করো","কল দাও","ফোন করো","ফোন দাও","ডায়াল","call"])){
+    var cp=extractPhone(text);
+    if(cp){
+      reply(toBn(cp)+" নম্বরে কল করার জন্য ডায়ালার খুলছি। কল বোতাম চেপে নিশ্চিত করুন।","tel:"+cp,"কল করুন",auto);
+      addLog(text,"Phone dialer",cp);return;
+    }
+    reply("কোন নম্বরে কল করব? নম্বরসহ বলুন, যেমন: “কল করো ০১৭১২৩৪৫৬৭৮”।");
+    addLog(text,"Phone (no number)","");return;
+  }
+  /* Maps */
+  if(has(s,["ম্যাপ","maps","রাস্তা দেখাও","কীভাবে যাব","কিভাবে যাব","লোকেশন"])){
+    var place=stripWords(text,["গুগল ম্যাপে","ম্যাপে","ম্যাপ","google maps","maps","খোঁজো","দেখাও","রাস্তা দেখাও","কীভাবে যাব","কিভাবে যাব","লোকেশন","খোলো"]);
+    var murl="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(place||"Dhaka");
+    reply(place?"Google Maps-এ “"+place+"” দেখাচ্ছি।":"Google Maps খুলছি।",murl,"Maps খুলুন",auto);
+    addLog(text,"Open Maps",place);return;
+  }
+  /* Google search */
+  if(has(s,["গুগলে","google","সার্চ করো","খুঁজে দাও","খোঁজো"])){
+    var gq=stripWords(text,["গুগলে","google","সার্চ করো","সার্চ","খুঁজে দাও","খোঁজো","খুঁজো"]);
+    if(gq){
+      var gurl="https://www.google.com/search?q="+encodeURIComponent(gq);
+      reply("Google-এ “"+gq+"” খুঁজছি।",gurl,"Google-এ দেখুন",auto);
+      addLog(text,"Google search",gq);return;
+    }
+  }
+  /* fallback: Gemini */
+  askGemini(text);
+}
+
+/* text input */
+$("cmdForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var v=$("cmdInput").value.trim();if(!v)return;
+  $("cmdInput").value="";handleCommand(v,"text");
+});
+
+/* quick chips */
+var CHIPS=["কয়টা বাজে?","ইউটিউবে Arijit Singh খোঁজো","হিসাব করো ২৫০ গুণ ৪","৫ মিনিট পরে পানি খেতে মনে করিয়ে দিও","নোট লিখে রাখো বাজার থেকে দুধ কিনতে হবে","গুগলে আজকের আবহাওয়া ঢাকা খোঁজো","তুমি কী কী করতে পারো?"];
+$("chips").innerHTML=CHIPS.map(function(c){return '<button type="button" class="chip">'+esc(c)+"</button>";}).join("");
+$("chips").addEventListener("click",function(e){
+  if(e.target.classList.contains("chip"))handleCommand(e.target.textContent,"chip");
+});
+
+/* ---------- speech recognition (bn-BD) ---------- */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+var recog=null,listening=false;
+function setOrb(status,hint){
+  $("orbStatus").textContent=status;
+  if(hint!==undefined)$("orbHint").textContent=hint;
+}
+if(!SR){
+  $("micBtn").classList.add("unsupported");
+  setOrb("এই ব্রাউজারে ভয়েস শোনা যাচ্ছে না","Android Chrome-এ খুললে বাংলা ভয়েস কাজ করবে। আপাতত নিচে লিখে কমান্ড দিন — সব ফিচারই চলবে।");
+}else{
+  recog=new SR();
+  recog.interimResults=true;recog.continuous=false;recog.maxAlternatives=1;
+  recog.onstart=function(){
+    listening=true;$("orbZone").classList.add("listening");
+    setOrb("শুনছি… বাংলায় বলুন","বলা শেষ হলে নিজে থেকেই থামবে। আবার মাইক চাপলে বাতিল হবে।");
+  };
+  recog.onresult=function(ev){
+    var interim="",final="";
+    for(var i=ev.resultIndex;i<ev.results.length;i++){
+      if(ev.results[i].isFinal)final+=ev.results[i][0].transcript;
+      else interim+=ev.results[i][0].transcript;
+    }
+    if(interim)showUser(interim+" …");
+    if(final.trim()){setOrb("বুঝেছি, কাজ করছি…","");handleCommand(final.trim(),"voice");}
+  };
+  recog.onerror=function(ev){
+    var msgs={
+      "not-allowed":"মাইকের অনুমতি পাওয়া যায়নি। ব্রাউজারের ঠিকানা বারের তালা/সেটিংস আইকনে চেপে Microphone → Allow করুন, তারপর আবার মাইক চাপুন। ততক্ষণ নিচে লিখেও কমান্ড দিতে পারবেন।",
+      "service-not-allowed":"মাইকের অনুমতি বন্ধ আছে। ব্রাউজার সেটিংস থেকে এই সাইটের জন্য Microphone Allow করুন।",
+      "no-speech":"কোনো কথা শুনতে পাইনি। মাইকের কাছে এসে আবার বলুন, অথবা নিচে লিখুন।",
+      "audio-capture":"মাইক খুঁজে পাওয়া যাচ্ছে না। অন্য অ্যাপ মাইক ব্যবহার করছে কিনা দেখুন।",
+      "network":"ভয়েস চেনার জন্য ইন্টারনেট লাগে। সংযোগ দেখে আবার চেষ্টা করুন, অথবা লিখে কমান্ড দিন।",
+      "aborted":"ভয়েস শোনা বাতিল হয়েছে। আবার মাইক চাপুন।"
+    };
+    var m=msgs[ev.error]||"ভয়েস শুনতে সমস্যা হয়েছে ("+ev.error+")। আবার চেষ্টা করুন, অথবা নিচে লিখুন।";
+    setOrb("ভয়েসে সমস্যা হয়েছে",m);
+    showBot(m);
+  };
+  recog.onend=function(){
+    listening=false;$("orbZone").classList.remove("listening");
+    if($("orbStatus").textContent.indexOf("শুনছি")===0)setOrb("মাইক চেপে কথা বলুন","যেমন: “ইউটিউবে অরিজিৎ সিং খোঁজো” বা “কয়টা বাজে?”");
+  };
+}
+$("micBtn").addEventListener("click",function(){
+  if(!SR){
+    showBot("এই ব্রাউজারে ভয়েস শোনার সুবিধা (SpeechRecognition) নেই। Android-এর Chrome ব্রাউজারে এই পেজ খুলুন — সেখানে বাংলা (bn-BD) ভয়েস কাজ করে। এখানে নিচের ঘরে লিখে সব কমান্ডই দিতে পারবেন।");
+    $("cmdInput").focus();return;
+  }
+  if(listening){try{recog.stop();}catch(e){}return;}
+  try{
+    if("speechSynthesis" in window)window.speechSynthesis.cancel();
+    recog.lang=settings.lang||"bn-BD";
+    recog.start();
+  }catch(e){
+    setOrb("মাইক চালু করা গেল না","একটু পরে আবার মাইক চাপুন, অথবা নিচে লিখে কমান্ড দিন।");
+  }
+});
+
+/* ---------- settings ---------- */
+function openSettings(){
+  $("geminiKey").value=geminiKey();
+  $("keyStatus").textContent=geminiKey()?"Key সেভ করা আছে এই ব্রাউজারে।":"এখনো কোনো Key সেভ করা নেই।";
+  $("settingsOverlay").classList.add("open");
+}
+function closeSettings(){$("settingsOverlay").classList.remove("open");}
+$("settingsBtn").addEventListener("click",openSettings);
+$("openSettings2").addEventListener("click",openSettings);
+$("closeSettingsBtn").addEventListener("click",closeSettings);
+$("settingsOverlay").addEventListener("click",function(e){if(e.target===this)closeSettings();});
+$("saveKeyBtn").addEventListener("click",function(){
+  var v=$("geminiKey").value.trim();
+  if(!v){$("keyStatus").textContent="আগে Key টা বসান, তারপর সেভ করুন।";return;}
+  store.set("bau_gemini_key",v);refreshKeyUI();
+  $("keyStatus").textContent="Key সেভ হয়েছে। এখন যেকোনো বাংলা প্রশ্ন জিজ্ঞেস করুন — উত্তর ভয়েসে শুনতে পাবেন।";
+});
+$("clearKeyBtn").addEventListener("click",function(){
+  store.del("bau_gemini_key");$("geminiKey").value="";refreshKeyUI();
+  $("keyStatus").textContent="Key মুছে ফেলা হয়েছে।";
+});
+$("testKeyBtn").addEventListener("click",function(){
+  var v=$("geminiKey").value.trim()||geminiKey();
+  if(!v){$("keyStatus").textContent="টেস্ট করতে আগে Key বসান।";return;}
+  $("keyStatus").textContent="Gemini-র সঙ্গে যোগাযোগ করছি…";
+  fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",{
+    method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":v},
+    body:JSON.stringify({contents:[{parts:[{text:"শুধু বাংলায় বলো: ঠিক আছে, Gemini চালু আছে।"}]}]})
+  }).then(function(res){return res.json().then(function(d){return{ok:res.ok,status:res.status,data:d};});})
+  .then(function(r){
+    if(r.ok){
+      store.set("bau_gemini_key",v);refreshKeyUI();
+      var t="";try{t=r.data.candidates[0].content.parts[0].text.trim();}catch(e){}
+      $("keyStatus").textContent="সফল! "+(t||"Gemini উত্তর দিয়েছে।")+" Key সেভ করে রাখলাম।";
+      speak(t||"ঠিক আছে, Gemini চালু আছে।");
+    }else{
+      $("keyStatus").textContent="Key কাজ করেনি (ত্রুটি "+r.status+")। Key ঠিকমতো কপি হয়েছে কিনা দেখুন।";
+    }
+  }).catch(function(){$("keyStatus").textContent="ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না, টেস্ট করা গেল না।";});
+});
+$("voiceToggle").addEventListener("change",function(){
+  settings.voice=this.checked;saveSettings();
+  if(this.checked)speak("ভয়েস উত্তর চালু হলো।");
+  else if("speechSynthesis" in window)window.speechSynthesis.cancel();
+});
+$("voiceRate").addEventListener("change",function(){settings.rate=parseFloat(this.value);saveSettings();speak("কণ্ঠের গতি এমন হবে।");});
+$("recogLang").addEventListener("change",function(){settings.lang=this.value;saveSettings();});
+$("notifyBtn").addEventListener("click",function(){
+  if(!("Notification" in window)){$("swStatus").textContent="এই ব্রাউজারে নোটিফিকেশন সুবিধা নেই — অ্যাপ খোলা থাকলে ব্যানার ও ভয়েসে রিমাইন্ডার পাবেন।";return;}
+  Notification.requestPermission().then(function(p){
+    $("swStatus").textContent=p==="granted"?"নোটিফিকেশন চালু হয়েছে। রিমাইন্ডারের সময় হলে জানিয়ে দেব।":"নোটিফিকেশনের অনুমতি দেওয়া হয়নি — অ্যাপ খোলা থাকলে ব্যানার ও ভয়েসে রিমাইন্ডার পাবেন।";
+  });
+});
+
+/* ---------- PWA: install prompt + service worker ---------- */
+var deferredInstall=null;
+window.addEventListener("beforeinstallprompt",function(e){
+  e.preventDefault();deferredInstall=e;
+  $("installBtn").disabled=false;
+  $("installStatus").textContent="ইনস্টল করা যাবে — বোতাম চাপলেই হোম স্ক্রিনে যোগ হয়ে যাবে।";
+});
+$("installBtn").addEventListener("click",function(){
+  if(!deferredInstall)return;
+  deferredInstall["prompt"](); /* PWA install prompt API */
+  deferredInstall.userChoice.then(function(c){
+    $("installStatus").textContent=c.outcome==="accepted"?"হোম স্ক্রিনে যোগ হয়েছে। আইকন থেকে অ্যাপের মতো খুলুন।":"ইনস্টল বাতিল হয়েছে — পরে ⋮ মেনু থেকে যোগ করতে পারবেন।";
+    deferredInstall=null;$("installBtn").disabled=true;
+  });
+});
+window.addEventListener("appinstalled",function(){
+  $("installStatus").textContent="ইনস্টল সম্পন্ন! হোম স্ক্রিনের আইকন থেকে খুলুন।";
+});
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+  navigator.serviceWorker.register("sw.js").then(function(){
+    $("swStatus").textContent="Service worker চালু আছে (data:application/javascript;base64,LyogQmFuZ2xhIEFJIEFnZW50IFVsdHJhIOKAlCBiYXNpYyBvZmZsaW5lIGNhY2hlIHNlcnZpY2Ugd29ya2VyLgogICBXaGVuIHRoaXMgYXBwIGlzIGhvc3RlZCBhdCBhIGRvbWFpbiByb290IChHaXRIdWIgUGFnZXMgLyBWZXJjZWwgLyBSZXBsaXQpLAogICBwbGFjZSB0aGlzIGZpbGUgYmVzaWRlIGluZGV4Lmh0bWwgYXMgL3N3LmpzIGZvciBmdWxsLXBhZ2Ugb2ZmbGluZSBzY29wZS4gKi8KY29uc3QgQ0FDSEUgPSAnYmFuZ2xhLWFpLWFnZW50LXVsdHJhLXYxJzsKY29uc3QgQ09SRSA9IFsnLi9pY29uLTE5Mi5wbmcnLCAnLi9pY29uLTUxMi5wbmcnLCAnLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCddOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgKGV2ZW50KSA9PiB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oKGNhY2hlKSA9PiBjYWNoZS5hZGRBbGwoQ09SRSkpLnRoZW4oKCkgPT4gc2VsZi5za2lwV2FpdGluZygpKQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIChldmVudCkgPT4gewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkKICAgICAgLnRoZW4oKGtleXMpID0+IFByb21pc2UuYWxsKGtleXMuZmlsdGVyKChrKSA9PiBrICE9PSBDQUNIRSkubWFwKChrKSA9PiBjYWNoZXMuZGVsZXRlKGspKSkpCiAgICAgIC50aGVuKCgpID0+IHNlbGYuY2xpZW50cy5jbGFpbSgpKQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIChldmVudCkgPT4gewogIGlmIChldmVudC5yZXF1ZXN0Lm1ldGhvZCAhPT0gJ0dFVCcpIHJldHVybjsKICBldmVudC5yZXNwb25kV2l0aCgKICAgIGZldGNoKGV2ZW50LnJlcXVlc3QpCiAgICAgIC50aGVuKChyZXMpID0+IHsKICAgICAgICBjb25zdCBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oKGNhY2hlKSA9PiBjYWNoZS5wdXQoZXZlbnQucmVxdWVzdCwgY29weSkpLmNhdGNoKCgpID0+IHt9KTsKICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KQogICAgICAuY2F0Y2goKCkgPT4gY2FjaGVzLm1hdGNoKGV2ZW50LnJlcXVlc3QpKQogICk7Cn0pOwo=) — manifest-সহ PWA প্রস্তুত। নিজের ডোমেইনে (Vercel/GitHub Pages) বসালে sw.js ফাইলটি index.html-এর পাশে রাখলে পুরো পেজ অফলাইনেও খুলবে।";
+  }).catch(function(){
+    $("swStatus").textContent="এই প্রিভিউতে service worker চালু হয়নি — নিজের HTTPS ডোমেইনে বসালে manifest ও sw.js দিয়ে ইনস্টল/অফলাইন দুটোই কাজ করবে।";
+  });
+}
+
+/* ---------- init ---------- */
+renderNotes();renderReminders();renderLog();refreshKeyUI();checkReminders();
+showBot("আসসালামু আলাইকুম! মাইক চেপে বাংলায় বলুন — যেমন “কয়টা বাজে?”, “ইউটিউবে গান খোঁজো” বা “হিসাব করো ২৫০ গুণ ৪”। যেকোনো প্রশ্নের উত্তরের জন্য সেটিংসে Gemini Key বসান।");
+})();
+</script>
+</body>
+</html>
