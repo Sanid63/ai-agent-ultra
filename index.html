@@ -311,7 +311,7 @@
       <button class="btn danger" id="clearKeyBtn" type="button">Key মুছুন</button>
     </div>
     <p class="status-line" id="keyStatus"></p>
-    <p class="note">Key না থাকলে <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> থেকে ফ্রি Key বানানো যায়। মডেল: <b>gemini-flash-latest</b> (না চললে নিজে থেকে অন্য মডেল চেষ্টা করবে) — উত্তর ১–২ বাক্যে বাংলায় বলা হবে।</p>
+    <p class="note">Key না থাকলে <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> থেকে ফ্রি Key বানানো যায়। মডেল: <b>gemini-3.5-flash-lite</b> (না চললে নিজে থেকে অন্য মডেল চেষ্টা করবে) — উত্তর ১–২ বাক্যে বাংলায় বলা হবে।</p>
 
     <label class="switch-row">
       <input type="checkbox" id="voiceToggle" checked />
@@ -658,7 +658,7 @@ $("hub").addEventListener("click",function(e){
 
 /* ---------- Gemini ---------- */
 /* gemini-2.0-flash Google June 2026-e bondho kore diyeche, tai latest alias + fallback */
-var GEMINI_MODELS=["gemini-flash-latest","gemini-3.5-flash-lite","gemini-2.5-flash"];
+var GEMINI_MODELS=["gemini-3.5-flash-lite","gemini-flash-latest","gemini-2.5-flash"];
 function cleanKey(v){return (v||"").replace(/[\s"'`]/g,"").trim();}
 function geminiKey(){return cleanKey(store.get("bau_gemini_key","")||"");}
 function refreshKeyUI(){
