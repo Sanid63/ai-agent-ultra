@@ -307,11 +307,11 @@
       <input id="geminiKey" type="password" placeholder="AIza…" autocomplete="off" /></div>
     <div class="row">
       <button class="btn" id="saveKeyBtn" type="button">Key সেভ করুন</button>
-      <button class="btn ghost" id="testKeyBtn" type="button">টেস্ট করুন</button>
+      <button class="btn ghost" id="testKeyBtn" type="button">Key টেস্ট করুন</button>
       <button class="btn danger" id="clearKeyBtn" type="button">Key মুছুন</button>
     </div>
     <p class="status-line" id="keyStatus"></p>
-    <p class="note">Key না থাকলে <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> থেকে ফ্রি Key বানানো যায়। মডেল: <b>gemini-2.0-flash</b> — উত্তর ১–২ বাক্যে বাংলায় বলা হবে।</p>
+    <p class="note">Key না থাকলে <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> থেকে ফ্রি Key বানানো যায়। মডেল: <b>gemini-flash-latest</b> (না চললে নিজে থেকে অন্য মডেল চেষ্টা করবে) — উত্তর ১–২ বাক্যে বাংলায় বলা হবে।</p>
 
     <label class="switch-row">
       <input type="checkbox" id="voiceToggle" checked />
@@ -657,43 +657,77 @@ $("hub").addEventListener("click",function(e){
 });
 
 /* ---------- Gemini ---------- */
-function geminiKey(){return store.get("bau_gemini_key","")||"";}
+/* gemini-2.0-flash Google June 2026-e bondho kore diyeche, tai latest alias + fallback */
+var GEMINI_MODELS=["gemini-flash-latest","gemini-3.5-flash-lite","gemini-2.5-flash"];
+function cleanKey(v){return (v||"").replace(/[\s"'`]/g,"").trim();}
+function geminiKey(){return cleanKey(store.get("bau_gemini_key","")||"");}
 function refreshKeyUI(){
   var has=!!geminiKey();
   $("geminiPill").classList.toggle("on",has);
   $("geminiPillTxt").textContent=has?"Gemini চালু আছে":"Gemini key নেই";
 }
+function geminiErrorBangla(status,msg){
+  msg=(msg||"").toLowerCase();
+  if(status===400&&(msg.indexOf("api key")>-1||msg.indexOf("api_key")>-1))
+    return "Gemini Key টা ভুল মনে হচ্ছে। Google AI Studio থেকে Key টা আবার পুরোটা কপি করে সেটিংসে বসান — মাঝখানে ফাঁকা জায়গা থাকলে চলবে না।";
+  if(status===401||status===403)
+    return "এই Key দিয়ে Gemini ব্যবহারের অনুমতি পাওয়া যাচ্ছে না (ত্রুটি "+status+")। AI Studio-তে Key টা চালু আছে কিনা দেখুন, অথবা নতুন Key বানিয়ে বসান।";
+  if(status===404)
+    return "Gemini মডেলটা পাওয়া যাচ্ছে না (ত্রুটি 404)। অ্যাপ আপডেট করে আবার চেষ্টা করুন।";
+  if(status===429)
+    return "Gemini-র ফ্রি সীমা (quota) শেষ হয়ে গেছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।";
+  if(status>=500)
+    return "Gemini সার্ভারে সমস্যা হচ্ছে (ত্রুটি "+status+")। একটু পরে আবার চেষ্টা করুন।";
+  return "Gemini থেকে উত্তর পাওয়া যায়নি (ত্রুটি "+status+")। সেটিংসে \u201cKey টেস্ট করুন\u201d চেপে আসল কারণ দেখুন।";
+}
+function callGemini(key,promptText,maxTokens){
+  var i=0;
+  function attempt(){
+    var model=GEMINI_MODELS[i];
+    return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","x-goog-api-key":key},
+      body:JSON.stringify({contents:[{parts:[{text:promptText}]}],generationConfig:{temperature:0.7,maxOutputTokens:maxTokens||300}})
+    }).then(function(res){
+      return res.json().catch(function(){return {};}).then(function(data){
+        var msg=(data&&data.error&&data.error.message)||"";
+        var modelGone=(res.status===404)||(res.status===400&&/model/i.test(msg));
+        if(!res.ok&&modelGone&&i<GEMINI_MODELS.length-1){i++;return attempt();}
+        return {ok:res.ok,status:res.status,data:data,model:model,msg:msg};
+      });
+    });
+  }
+  return attempt();
+}
+function geminiText(data){
+  try{return data.candidates[0].content.parts.map(function(p){return p.text||"";}).join("").trim();}catch(e){return "";}
+}
+function networkBangla(){
+  if(navigator&&navigator.onLine===false)
+    return "ফোনে ইন্টারনেট বন্ধ আছে। Wi-Fi বা মোবাইল ডেটা চালু করে আবার চেষ্টা করুন।";
+  return "Gemini সার্ভারে পৌঁছানো যাচ্ছে না — ইন্টারনেট থাকলেও VPN, DNS ফিল্টার (যেমন NextDNS) বা ব্রাউজার ব্লক করলে এমন হয়। VPN/ফিল্টার বন্ধ করে বা অন্য নেটওয়ার্কে চেষ্টা করুন।";
+}
 function askGemini(question){
   var key=geminiKey();
   if(!key){
-    reply("এই প্রশ্নের উত্তর দিতে Gemini API Key লাগবে। উপরে ডানদিকের সেটিংস বোতামে চেপে Key বসিয়ে সেভ করুন, তারপর আবার জিজ্ঞেস করুন। অথবা বলুন “গুগলে "+question+" খোঁজো”।");
+    reply("এই প্রশ্নের উত্তর দিতে Gemini API Key লাগবে। উপরে ডানদিকের সেটিংস বোতামে চেপে Key বসিয়ে সেভ করুন, তারপর আবার জিজ্ঞেস করুন। অথবা বলুন \u201cগুগলে "+question+" খোঁজো\u201d।");
     addLog(question,"Gemini (key নেই)","");
     return;
   }
   showBot("ভাবছি… এক মুহূর্ত অপেক্ষা করুন।");
   var geminiPrompt="তুমি \"Bangla AI Agent Ultra\", একজন বন্ধুসুলভ বাংলা ভয়েস অ্যাসিস্ট্যান্ট। ব্যবহারকারীর প্রশ্নের উত্তর সহজ, স্বাভাবিক বাংলায় মাত্র ১-২ বাক্যে দাও। কোনো তালিকা বা মার্কডাউন ব্যবহার করবে না, কারণ উত্তরটি ভয়েসে পড়া হবে।\nপ্রশ্ন: "+question;
-  fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",{
-    method:"POST",
-    headers:{"Content-Type":"application/json","x-goog-api-key":key},
-    body:JSON.stringify({contents:[{parts:[{text:geminiPrompt}]}],generationConfig:{temperature:0.7,maxOutputTokens:300}})
-  }).then(function(res){
-    return res.json().then(function(data){return {ok:res.ok,status:res.status,data:data};});
-  }).then(function(r){
+  callGemini(key,geminiPrompt,300).then(function(r){
     if(!r.ok){
-      var msg=(r.data&&r.data.error&&r.data.error.message)||"";
-      if(r.status===400||r.status===403)reply("Gemini Key টা কাজ করছে না। সেটিংসে গিয়ে Key ঠিকমতো বসানো হয়েছে কিনা দেখুন।");
-      else if(r.status===429)reply("Gemini-র ফ্রি সীমা শেষ হয়ে গেছে, কিছুক্ষণ পরে আবার চেষ্টা করুন।");
-      else reply("Gemini থেকে উত্তর পাওয়া যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।");
-      addLog(question,"Gemini error",r.status+" "+msg.slice(0,80));
+      reply(geminiErrorBangla(r.status,r.msg));
+      addLog(question,"Gemini error",r.status+" "+(r.msg||"").slice(0,80));
       return;
     }
-    var text="";
-    try{text=r.data.candidates[0].content.parts.map(function(p){return p.text||"";}).join("").trim();}catch(e){}
+    var text=geminiText(r.data);
     if(!text){reply("Gemini উত্তর দিতে পারেনি, আবার জিজ্ঞেস করুন।");return;}
     reply(text);
-    addLog(question,"Gemini answer",text.slice(0,90));
+    addLog(question,"Gemini answer ("+r.model+")",text.slice(0,90));
   }).catch(function(){
-    reply("ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না, তাই Gemini-কে জিজ্ঞেস করা গেল না। সংযোগ দেখে আবার চেষ্টা করুন।");
+    reply(networkBangla());
     addLog(question,"Gemini network error","");
   });
 }
@@ -927,7 +961,7 @@ $("openSettings2").addEventListener("click",openSettings);
 $("closeSettingsBtn").addEventListener("click",closeSettings);
 $("settingsOverlay").addEventListener("click",function(e){if(e.target===this)closeSettings();});
 $("saveKeyBtn").addEventListener("click",function(){
-  var v=$("geminiKey").value.trim();
+  var v=cleanKey($("geminiKey").value);
   if(!v){$("keyStatus").textContent="আগে Key টা বসান, তারপর সেভ করুন।";return;}
   store.set("bau_gemini_key",v);refreshKeyUI();
   $("keyStatus").textContent="Key সেভ হয়েছে। এখন যেকোনো বাংলা প্রশ্ন জিজ্ঞেস করুন — উত্তর ভয়েসে শুনতে পাবেন।";
@@ -937,23 +971,20 @@ $("clearKeyBtn").addEventListener("click",function(){
   $("keyStatus").textContent="Key মুছে ফেলা হয়েছে।";
 });
 $("testKeyBtn").addEventListener("click",function(){
-  var v=$("geminiKey").value.trim()||geminiKey();
+  var v=cleanKey($("geminiKey").value)||geminiKey();
   if(!v){$("keyStatus").textContent="টেস্ট করতে আগে Key বসান।";return;}
+  $("geminiKey").value=v;
   $("keyStatus").textContent="Gemini-র সঙ্গে যোগাযোগ করছি…";
-  fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",{
-    method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":v},
-    body:JSON.stringify({contents:[{parts:[{text:"শুধু বাংলায় বলো: ঠিক আছে, Gemini চালু আছে।"}]}]})
-  }).then(function(res){return res.json().then(function(d){return{ok:res.ok,status:res.status,data:d};});})
-  .then(function(r){
+  callGemini(v,"শুধু বাংলায় বলো: ঠিক আছে, Gemini চালু আছে।",100).then(function(r){
     if(r.ok){
       store.set("bau_gemini_key",v);refreshKeyUI();
-      var t="";try{t=r.data.candidates[0].content.parts[0].text.trim();}catch(e){}
-      $("keyStatus").textContent="সফল! "+(t||"Gemini উত্তর দিয়েছে।")+" Key সেভ করে রাখলাম।";
+      var t=geminiText(r.data);
+      $("keyStatus").textContent="সফল! "+(t||"Gemini উত্তর দিয়েছে।")+" (মডেল: "+r.model+") Key সেভ করে রাখলাম।";
       speak(t||"ঠিক আছে, Gemini চালু আছে।");
     }else{
-      $("keyStatus").textContent="Key কাজ করেনি (ত্রুটি "+r.status+")। Key ঠিকমতো কপি হয়েছে কিনা দেখুন।";
+      $("keyStatus").textContent=geminiErrorBangla(r.status,r.msg)+(r.msg?" [Google বলছে: "+r.msg.slice(0,120)+"]":"");
     }
-  }).catch(function(){$("keyStatus").textContent="ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না, টেস্ট করা গেল না।";});
+  }).catch(function(){$("keyStatus").textContent=networkBangla();});
 });
 $("voiceToggle").addEventListener("change",function(){
   settings.voice=this.checked;saveSettings();
