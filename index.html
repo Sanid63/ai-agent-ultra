@@ -680,32 +680,56 @@ function geminiErrorBangla(status,msg){
     return "Gemini সার্ভারে সমস্যা হচ্ছে (ত্রুটি "+status+")। একটু পরে আবার চেষ্টা করুন।";
   return "Gemini থেকে উত্তর পাওয়া যায়নি (ত্রুটি "+status+")। সেটিংসে \u201cKey টেস্ট করুন\u201d চেপে আসল কারণ দেখুন।";
 }
+/* Transport: prothome header method (x-goog-api-key). Browser CORS preflight-e
+   atke gele (TypeError) query-param method-e fallback — custom header nei,
+   text/plain body, tai preflight lage na. */
+function geminiFetch(key,model,payload,method){
+  var url="https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent";
+  var opts;
+  if(method==="query"){
+    url+="?key="+encodeURIComponent(key);
+    opts={method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:payload};
+  }else{
+    opts={method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:payload};
+  }
+  return fetch(url,opts);
+}
 function callGemini(key,promptText,maxTokens){
-  var i=0;
+  var i=0,diag=[];
+  var payload=JSON.stringify({contents:[{parts:[{text:promptText}]}],generationConfig:{temperature:0.7,maxOutputTokens:maxTokens||300}});
+  function handle(res,model,method){
+    return res.json().catch(function(){return {};}).then(function(data){
+      var msg=(data&&data.error&&data.error.message)||"";
+      diag.push(method+":"+res.status);
+      var modelGone=(res.status===404)||(res.status===400&&/model/i.test(msg));
+      if(!res.ok&&modelGone&&i<GEMINI_MODELS.length-1){i++;return attempt();}
+      return {ok:res.ok,status:res.status,data:data,model:model,msg:msg,method:method,diag:diag};
+    });
+  }
   function attempt(){
     var model=GEMINI_MODELS[i];
-    return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent",{
-      method:"POST",
-      headers:{"Content-Type":"application/json","x-goog-api-key":key},
-      body:JSON.stringify({contents:[{parts:[{text:promptText}]}],generationConfig:{temperature:0.7,maxOutputTokens:maxTokens||300}})
-    }).then(function(res){
-      return res.json().catch(function(){return {};}).then(function(data){
-        var msg=(data&&data.error&&data.error.message)||"";
-        var modelGone=(res.status===404)||(res.status===400&&/model/i.test(msg));
-        if(!res.ok&&modelGone&&i<GEMINI_MODELS.length-1){i++;return attempt();}
-        return {ok:res.ok,status:res.status,data:data,model:model,msg:msg};
+    return geminiFetch(key,model,payload,"header").then(function(res){
+      return handle(res,model,"header");
+    }).catch(function(err){
+      diag.push("header:"+(err&&err.name||"Error"));
+      return geminiFetch(key,model,payload,"query").then(function(res){
+        return handle(res,model,"query");
+      }).catch(function(err2){
+        diag.push("query:"+(err2&&err2.name||"Error"));
+        var e=new Error("gemini-network");e.diag=diag;e.errName=(err2&&err2.name)||"Error";throw e;
       });
     });
   }
   return attempt();
 }
+function diagText(diag){return diag&&diag.length?" [পরীক্ষা: "+diag.join(", ")+"]":"";}
 function geminiText(data){
   try{return data.candidates[0].content.parts.map(function(p){return p.text||"";}).join("").trim();}catch(e){return "";}
 }
 function networkBangla(){
   if(navigator&&navigator.onLine===false)
     return "ফোনে ইন্টারনেট বন্ধ আছে। Wi-Fi বা মোবাইল ডেটা চালু করে আবার চেষ্টা করুন।";
-  return "Gemini সার্ভারে পৌঁছানো যাচ্ছে না — ইন্টারনেট থাকলেও VPN, DNS ফিল্টার (যেমন NextDNS) বা ব্রাউজার ব্লক করলে এমন হয়। VPN/ফিল্টার বন্ধ করে বা অন্য নেটওয়ার্কে চেষ্টা করুন।";
+  return "দুইভাবেই (header ও query) Gemini সার্ভারে পৌঁছানো যায়নি। মোবাইল ডেটা ↔ Wi-Fi বদলে, VPN/অ্যাড-ব্লকার থাকলে বন্ধ করে আবার চেষ্টা করুন। সেটিংসে \u201cKey টেস্ট করুন\u201d চাপলে কোন পদ্ধতিতে কী error এলো দেখা যাবে।";
 }
 function askGemini(question){
   var key=geminiKey();
@@ -726,9 +750,9 @@ function askGemini(question){
     if(!text){reply("Gemini উত্তর দিতে পারেনি, আবার জিজ্ঞেস করুন।");return;}
     reply(text);
     addLog(question,"Gemini answer ("+r.model+")",text.slice(0,90));
-  }).catch(function(){
-    reply(networkBangla());
-    addLog(question,"Gemini network error","");
+  }).catch(function(e){
+    reply(networkBangla()+diagText(e&&e.diag));
+    addLog(question,"Gemini network error",((e&&e.diag)||[]).join(","));
   });
 }
 
@@ -979,12 +1003,12 @@ $("testKeyBtn").addEventListener("click",function(){
     if(r.ok){
       store.set("bau_gemini_key",v);refreshKeyUI();
       var t=geminiText(r.data);
-      $("keyStatus").textContent="সফল! "+(t||"Gemini উত্তর দিয়েছে।")+" (মডেল: "+r.model+") Key সেভ করে রাখলাম।";
+      $("keyStatus").textContent="সফল! "+(t||"Gemini উত্তর দিয়েছে।")+" (মডেল: "+r.model+", পদ্ধতি: "+(r.method==="query"?"query":"header")+") Key সেভ করে রাখলাম।"+diagText(r.diag);
       speak(t||"ঠিক আছে, Gemini চালু আছে।");
     }else{
-      $("keyStatus").textContent=geminiErrorBangla(r.status,r.msg)+(r.msg?" [Google বলছে: "+r.msg.slice(0,120)+"]":"");
+      $("keyStatus").textContent=geminiErrorBangla(r.status,r.msg)+(r.msg?" [Google বলছে: "+r.msg.slice(0,120)+"]":"")+diagText(r.diag);
     }
-  }).catch(function(){$("keyStatus").textContent=networkBangla();});
+  }).catch(function(e){$("keyStatus").textContent="Key টেস্ট ব্যর্থ ❌ "+networkBangla()+diagText(e&&e.diag);});
 });
 $("voiceToggle").addEventListener("change",function(){
   settings.voice=this.checked;saveSettings();
