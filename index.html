@@ -321,6 +321,12 @@
     <div class="field"><label for="voiceRate">কণ্ঠের গতি</label>
       <input type="range" id="voiceRate" min="0.7" max="1.3" step="0.05" value="0.95" /></div>
 
+    <div class="row">
+      <button class="btn" id="testVoiceBtn" type="button">Voice টেস্ট করুন</button>
+    </div>
+    <p class="status-line" id="voiceStatus"></p>
+    <p class="note">Voice টেস্টে শব্দ না এলে: ফোনের ভলিউম বাড়ান, তারপর Settings → Accessibility / General management → <b>Text-to-speech</b> → Preferred engine <b>Google Speech Services</b> বেছে নিয়ে বাংলা (বাংলাদেশ) ভয়েস ডাউনলোড করুন। Play Store থেকে “Google Speech Services” আপডেট করলেও বাংলা কণ্ঠ আসে।</p>
+
     <div class="field"><label for="recogLang">ভয়েস শোনার ভাষা</label>
       <select id="recogLang">
         <option value="bn-BD" selected>বাংলা — বাংলাদেশ (bn-BD)</option>
@@ -382,22 +388,120 @@ $("voiceRate").value=settings.rate||0.95;
 $("recogLang").value=settings.lang||"bn-BD";
 
 /* ---------- speech output (bn-BD) ---------- */
-var bnVoice=null;
+var bnVoice=null,anyVoice=null,voicePrimed=false,ttsKeepAlive=null;
+function normLang(l){return String(l||"").replace(/_/g,"-").toLowerCase();}
+function voiceStatusEl(){return $("voiceStatus");}
 function pickVoice(){
-  if(!("speechSynthesis" in window))return;
-  var vs=window.speechSynthesis.getVoices();
-  bnVoice=vs.filter(function(v){return /^bn[-_]/i.test(v.lang);})[0]||null;
+  if(!("speechSynthesis" in window))return null;
+  var vs=[];
+  try{vs=window.speechSynthesis.getVoices()||[];}catch(e){}
+  function find(pred){for(var i=0;i<vs.length;i++){if(pred(vs[i]))return vs[i];}return null;}
+  bnVoice=find(function(v){return normLang(v.lang)==="bn-bd";})
+        ||find(function(v){return normLang(v.lang)==="bn-in";})
+        ||find(function(v){return normLang(v.lang).indexOf("bn")===0;})
+        ||null;
+  anyVoice=bnVoice||find(function(v){return v.default;})||vs[0]||null;
+  var el=voiceStatusEl();
+  if(el&&vs.length&&!bnVoice){
+    el.textContent="⚠️ এই ফোনে বাংলা কণ্ঠ (bn-BD) পাওয়া যায়নি — ডিফল্ট কণ্ঠে বাংলায় পড়ার চেষ্টা করবে, শব্দ নাও আসতে পারে। ঠিক করতে: Settings → Text-to-speech → Google Speech Services বেছে বাংলা ভয়েস ডাউনলোড করুন, অথবা Play Store থেকে Google Speech Services আপডেট করুন।";
+  }else if(el&&bnVoice&&!el.dataset.touched){
+    el.textContent="বাংলা কণ্ঠ পাওয়া গেছে: "+bnVoice.name+" ("+bnVoice.lang+")। Voice টেস্ট চাপলেই শুনতে পাবেন।";
+  }
+  return anyVoice;
 }
-if("speechSynthesis" in window){pickVoice();window.speechSynthesis.onvoiceschanged=pickVoice;}
-function speak(text){
-  if(settings.voice===false||!("speechSynthesis" in window))return;
+if("speechSynthesis" in window){
+  pickVoice();
+  if(window.speechSynthesis.addEventListener)window.speechSynthesis.addEventListener("voiceschanged",pickVoice);
+  else window.speechSynthesis.onvoiceschanged=pickVoice;
+  [250,1000,3000].forEach(function(ms){setTimeout(pickVoice,ms);});
+}
+/* Android Chrome only allows speech after a user gesture; prime the engine
+   with a silent utterance on the first tap/keypress so later async replies
+   (e.g. after the Gemini fetch) are allowed to speak. */
+function primeSpeech(){
+  if(voicePrimed||!("speechSynthesis" in window))return;
+  voicePrimed=true;
   try{
-    window.speechSynthesis.cancel();
-    var u=new SpeechSynthesisUtterance(text);
-    u.lang="bn-BD";u.rate=parseFloat(settings.rate)||0.95;u.pitch=1;
-    if(bnVoice)u.voice=bnVoice;
+    pickVoice();
+    window.speechSynthesis.resume();
+    var u=new SpeechSynthesisUtterance(" ");
+    u.volume=0;u.lang=bnVoice?bnVoice.lang:"bn-BD";
+    if(anyVoice)u.voice=anyVoice;
     window.speechSynthesis.speak(u);
   }catch(e){}
+}
+document.addEventListener("pointerdown",primeSpeech);
+document.addEventListener("keydown",primeSpeech);
+function chunkSpeech(text){
+  var parts=String(text||"").replace(/\s+/g," ").trim().split(/(?<=[।.!?\n])\s+/);
+  var out=[];
+  parts.forEach(function(part){
+    part=part.trim();if(!part)return;
+    while(part.length>140){
+      var cut=part.lastIndexOf(" ",140);
+      if(cut<40)cut=140;
+      out.push(part.slice(0,cut).trim());
+      part=part.slice(cut).trim();
+    }
+    if(part)out.push(part);
+  });
+  return out.length?out:[String(text||"")];
+}
+function speak(text,opts){
+  opts=opts||{};
+  if(!text)return false;
+  if(settings.voice===false&&!opts.force)return false;
+  if(!("speechSynthesis" in window)){
+    if(opts.onError)opts.onError("unsupported");
+    return false;
+  }
+  pickVoice();
+  var chunks=chunkSpeech(text);
+  var remaining=chunks.length,started=false;
+  function done(err){
+    if(ttsKeepAlive){clearInterval(ttsKeepAlive);ttsKeepAlive=null;}
+    if(err&&opts.onError)opts.onError(err);
+    else if(opts.onEnd)opts.onEnd();
+  }
+  function enqueue(){
+    try{
+      window.speechSynthesis.resume();
+      chunks.forEach(function(chunk){
+        var u=new SpeechSynthesisUtterance(chunk);
+        u.lang=bnVoice?bnVoice.lang:"bn-BD";
+        u.rate=parseFloat(settings.rate)||0.95;u.pitch=1;u.volume=1;
+        if(anyVoice)u.voice=anyVoice;
+        u.onstart=function(){
+          if(!started){started=true;if(opts.onStart)opts.onStart();}
+        };
+        u.onend=function(){remaining--;if(remaining<=0)done(null);};
+        u.onerror=function(ev){
+          remaining--;
+          var err=(ev&&ev.error)||"unknown";
+          if(err==="interrupted"||err==="canceled"){if(remaining<=0&&opts.onEnd)opts.onEnd();return;}
+          if(remaining<=0)done(err);
+        };
+        window.speechSynthesis.speak(u);
+      });
+      /* Chrome/Android can pause long speech; nudge it while speaking. */
+      if(ttsKeepAlive)clearInterval(ttsKeepAlive);
+      ttsKeepAlive=setInterval(function(){
+        try{
+          if(window.speechSynthesis.speaking||window.speechSynthesis.pending)window.speechSynthesis.resume();
+          else{clearInterval(ttsKeepAlive);ttsKeepAlive=null;}
+        }catch(e){}
+      },5000);
+      /* If nothing started within 2.5s, report it instead of staying silent. */
+      setTimeout(function(){if(!started&&opts.onError)opts.onError("not-started");},2500);
+    }catch(e){done("exception");}
+  }
+  try{
+    if(window.speechSynthesis.speaking||window.speechSynthesis.pending){
+      window.speechSynthesis.cancel();
+      setTimeout(enqueue,60); /* cancel-then-speak immediately can be swallowed */
+    }else enqueue();
+  }catch(e){enqueue();}
+  return true;
 }
 
 /* ---------- bubbles / reply ---------- */
@@ -902,7 +1006,7 @@ function handleCommand(raw,source){
 
 /* text input */
 $("cmdForm").addEventListener("submit",function(e){
-  e.preventDefault();
+  e.preventDefault();primeSpeech();
   var v=$("cmdInput").value.trim();if(!v)return;
   $("cmdInput").value="";handleCommand(v,"text");
 });
@@ -959,6 +1063,7 @@ if(!SR){
   };
 }
 $("micBtn").addEventListener("click",function(){
+  primeSpeech();
   if(!SR){
     showBot("এই ব্রাউজারে ভয়েস শোনার সুবিধা (SpeechRecognition) নেই। Android-এর Chrome ব্রাউজারে এই পেজ খুলুন — সেখানে বাংলা (bn-BD) ভয়েস কাজ করে। এখানে নিচের ঘরে লিখে সব কমান্ডই দিতে পারবেন।");
     $("cmdInput").focus();return;
@@ -1009,6 +1114,25 @@ $("testKeyBtn").addEventListener("click",function(){
       $("keyStatus").textContent=geminiErrorBangla(r.status,r.msg)+(r.msg?" [Google বলছে: "+r.msg.slice(0,120)+"]":"")+diagText(r.diag);
     }
   }).catch(function(e){$("keyStatus").textContent="Key টেস্ট ব্যর্থ ❌ "+networkBangla()+diagText(e&&e.diag);});
+});
+$("testVoiceBtn").addEventListener("click",function(){
+  var el=$("voiceStatus");el.dataset.touched="1";
+  primeSpeech();pickVoice();
+  if(!("speechSynthesis" in window)){
+    el.textContent="❌ এই ব্রাউজারে ভয়েস বলার সুবিধা (speechSynthesis) নেই। Android Chrome-এ খুলুন।";
+    return;
+  }
+  el.textContent="🔊 শুনুন… বাংলা ভয়েস টেস্ট চলছে।";
+  speak("আসসালামু আলাইকুম সানিদ। আমি বাংলা এআই এজেন্ট আল্ট্রা। ভয়েস এখন কাজ করছে।",{
+    force:true,
+    onStart:function(){
+      el.textContent="✅ ভয়েস চলছে! কণ্ঠ: "+(anyVoice?(anyVoice.name+" ("+anyVoice.lang+")"):"ডিফল্ট")+(bnVoice?"":" — তবে বাংলা কণ্ঠ নেই, তাই উচ্চারণ ঠিক নাও হতে পারে। Settings → Text-to-speech → Google Speech Services থেকে বাংলা ভয়েস ডাউনলোড করুন।");
+    },
+    onEnd:function(){},
+    onError:function(err){
+      el.textContent="❌ ভয়েস শুরু হয়নি ("+err+")। ফোনের ভলিউম বাড়িয়ে আবার চাপুন। তবু না হলে Settings → Text-to-speech → Preferred engine Google Speech Services বেছে বাংলা (বাংলাদেশ) ভয়েস ডাউনলোড করুন, তারপর পেজ রিফ্রেশ করে আবার টেস্ট করুন।";
+    }
+  });
 });
 $("voiceToggle").addEventListener("change",function(){
   settings.voice=this.checked;saveSettings();
